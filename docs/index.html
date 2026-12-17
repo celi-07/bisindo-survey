@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eaeff5">
+  <title>Periksa video BISINDO</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="preview-note" id="previewNote" hidden>Mode pratinjau. Jawaban tidak dikirim.</p>
+
+  <header class="steps" id="steps" hidden>
+    <button type="button" class="icon-button" id="stepBack" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="step-track" id="stepTrack" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-label="Langkah"></div>
+    <span class="step-count" id="stepCount"></span>
+  </header>
+
+  <main id="main">
+    <section class="screen welcome" data-screen="welcome" hidden>
+      <div class="demo" aria-hidden="true">
+        <div class="demo-card">
+          <video id="demoVideo" muted loop playsinline autoplay></video>
+          <span class="stamp stamp-valid">Valid</span>
+          <span class="stamp stamp-invalid">Tidak valid</span>
+        </div>
+      </div>
+      <h1>Apakah isyarat di video ini benar?</h1>
+      <p class="lead">Tonton 120 video BISINDO pendek, lalu geser untuk menilai.</p>
+      <ul class="gesture-key">
+        <li class="is-valid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg><span>Geser kiri<b>Valid</b></span></li>
+        <li class="is-invalid"><span>Geser kanan<b>Tidak valid</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></li>
+      </ul>
+      <p class="note">Untuk orang Tuli dan pakar BISINDO. Anda bisa berhenti dan lanjut lagi kapan saja.</p>
+      <div class="dock">
+        <button type="button" class="button primary" id="resumeButton" hidden>Lanjutkan</button>
+        <button type="button" class="button primary" id="beginButton">Mulai</button>
+        <button type="button" class="button text" id="switchButton" hidden>Saya orang lain</button>
+      </div>
+    </section>
+
+    <form class="screen" data-screen="code" data-step="1" novalidate hidden>
+      <h1>Masukkan kode</h1>
+      <p class="lead">Peneliti memberi satu kode untuk setiap orang.</p>
+      <label class="field"><span>Kode peserta</span>
+        <input id="code" class="code-input" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="TULI-0000"></label>
+      <label class="field"><span>WhatsApp atau email</span>
+        <input id="contact" autocomplete="tel" autocapitalize="none" spellcheck="false" maxlength="120">
+        <small>Pakai kontak yang sama jika ingin melanjutkan di HP lain.</small></label>
+      <p class="error" role="alert" hidden></p>
+      <div class="dock"><button class="button primary">Lanjut</button></div>
+    </form>
+
+    <form class="screen" data-screen="role" data-step="2" novalidate hidden>
+      <h1>Siapa Anda?</h1>
+      <fieldset class="options big">
+        <legend class="sr">Siapa Anda?</legend>
+        <label><input type="radio" name="role" value="deaf"><span>Saya Tuli</span></label>
+        <label><input type="radio" name="role" value="expert"><span>Saya pakar BISINDO<small>Juru bahasa, guru, atau peneliti</small></span></label>
+        <label><input type="radio" name="role" value="both"><span>Saya Tuli dan pakar BISINDO</span></label>
+      </fieldset>
+      <p class="error" role="alert" hidden></p>
+      <div class="dock"><button class="button primary">Lanjut</button></div>
+    </form>
+
+    <form class="screen" data-screen="profile" data-step="3" novalidate hidden>
+      <h1>Tentang Anda</h1>
+      <label class="field"><span>Nama lengkap</span><input id="name" autocomplete="name" maxlength="80"></label>
+      <label class="field"><span>Kota</span><input id="city" autocomplete="address-level2" maxlength="80"></label>
+      <fieldset class="options chips" data-for="deaf">
+        <legend>Sejak kapan Anda Tuli?</legend>
+        <label><input type="radio" name="deafSince" value="lahir"><span>Sejak lahir</span></label>
+        <label><input type="radio" name="deafSince" value="sebelum-3-tahun"><span>Sebelum umur 3</span></label>
+        <label><input type="radio" name="deafSince" value="3-12-tahun"><span>Umur 3–12</span></label>
+        <label><input type="radio" name="deafSince" value="setelah-12-tahun"><span>Setelah umur 12</span></label>
+        <label><input type="radio" name="deafSince" value="tidak-dijawab"><span>Tidak mau jawab</span></label>
+      </fieldset>
+      <fieldset class="options chips">
+        <legend>Sudah berapa lama memakai BISINDO?</legend>
+        <label><input type="radio" name="bisindoSince" value="sejak-kecil"><span>Sejak kecil</span></label>
+        <label><input type="radio" name="bisindoSince" value="lebih-10-tahun"><span>Lebih dari 10 tahun</span></label>
+        <label><input type="radio" name="bisindoSince" value="4-10-tahun"><span>4–10 tahun</span></label>
+        <label><input type="radio" name="bisindoSince" value="kurang-4-tahun"><span>Kurang dari 4 tahun</span></label>
+      </fieldset>
+      <fieldset class="options chips">
+        <legend>Seberapa sering memakai BISINDO?</legend>
+        <label><input type="radio" name="frequency" value="setiap-hari"><span>Setiap hari</span></label>
+        <label><input type="radio" name="frequency" value="setiap-minggu"><span>Setiap minggu</span></label>
+        <label><input type="radio" name="frequency" value="jarang"><span>Jarang</span></label>
+      </fieldset>
+      <label class="field"><span>BISINDO daerah mana?</span><input id="dialect" maxlength="80" placeholder="Misalnya Jakarta atau Surabaya">
+        <small>Isyarat bisa berbeda di setiap daerah.</small></label>
+      <div data-for="expert">
+        <label class="field"><span>Pekerjaan atau peran</span><input id="expertRole" maxlength="80" placeholder="Misalnya juru bahasa isyarat"></label>
+        <label class="field"><span>Lembaga</span><input id="organization" autocomplete="organization" maxlength="120"></label>
+        <label class="field"><span>Nomor sertifikat atau tautan profil <i>(boleh kosong)</i></span><input id="proof" maxlength="200" autocapitalize="none"></label>
+      </div>
+      <label class="field"><span>Komunitas Tuli <i>(boleh kosong)</i></span><input id="community" maxlength="120" placeholder="Misalnya Gerkatin"></label>
+      <label class="consent"><input type="checkbox" id="consent"><span>Data saya benar. Saya setuju jawaban saya dipakai untuk penelitian ini. Nama, kontak, dan video perkenalan hanya dilihat peneliti.</span></label>
+      <p class="error" role="alert" hidden></p>
+      <div class="dock"><button class="button primary">Lanjut</button></div>
+    </form>
+
+    <section class="screen" data-screen="quiz" data-step="4" hidden>
+      <h1>Isyarat apa ini?</h1>
+      <p class="lead"><span id="quizCount"></span> Tidak apa-apa jika di daerah Anda berbeda.</p>
+      <div class="quiz-video"><video id="quizVideo" muted loop playsinline></video></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <button type="button" class="button text" id="quizUnknown">Saya tidak tahu isyarat ini</button>
+      <p class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="screen" data-screen="intro" data-step="5" hidden>
+      <h1>Perkenalkan diri dengan BISINDO</h1>
+      <p class="lead">Rekam paling lama 15 detik. Peneliti melihat video ini untuk memastikan Anda memakai BISINDO.</p>
+      <ol class="intro-prompt" id="introPrompt"></ol>
+      <div class="camera" id="camera" data-state="idle">
+        <video id="cameraVideo" playsinline muted></video>
+        <div class="camera-idle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></svg><span>Wajah dan kedua tangan harus terlihat</span></div>
+        <span class="camera-time" id="cameraTime"></span>
+      </div>
+      <p class="error" role="alert" hidden></p>
+      <div class="dock">
+        <button type="button" class="button primary" id="cameraButton">Buka kamera</button>
+        <button type="button" class="button secondary" id="retakeButton" hidden>Rekam ulang</button>
+        <button type="button" class="button text" id="videocallButton">Pilih video call dengan peneliti</button>
+        <input type="file" id="introFile" accept="video/*" capture="user" hidden>
+      </div>
+    </section>
+
+    <section class="rate" data-screen="rate" hidden>
+      <div class="rate-top">
+        <button type="button" class="icon-button" id="previousButton" aria-label="Video sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="rate-progress"><p id="counter"></p><div class="bar"><span id="bar"></span></div></div>
+        <span class="save-state" id="saveState" role="status"></span>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="verdicts">
+        <button type="button" class="verdict valid" id="validButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg><span>Valid</span></button>
+        <button type="button" class="verdict invalid" id="invalidButton"><span>Tidak valid</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <section class="screen done" data-screen="done" hidden>
+      <svg class="finished" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><path d="m29 52 14 14 29-31"/></svg>
+      <h1>Selesai. Terima kasih!</h1>
+      <p class="lead" id="doneText"></p>
+      <p class="note" id="doneSave" role="status"></p>
+      <div class="dock">
+        <button type="button" class="button secondary" id="reviewButton">Periksa lagi jawaban saya</button>
+        <button type="button" class="button text" id="downloadButton">Simpan salinan jawaban (JSON)</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reasonDialog" class="sheet" aria-labelledby="reasonTitle">
+    <form method="dialog" id="reasonForm">
+      <h2 id="reasonTitle" tabindex="-1" autofocus>Mengapa tidak valid?</h2>
+      <div class="options chips" id="reasonChips"></div>
+      <label class="field"><span>Alasan lain</span><textarea id="reasonText" rows="2" maxlength="600"></textarea></label>
+      <div class="sheet-actions">
+        <button type="button" class="button secondary" id="reasonCancel">Batal</button>
+        <button type="submit" class="button invalid" id="reasonSubmit" disabled>Kirim</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <noscript>Aktifkan JavaScript untuk memakai survei ini.</noscript>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

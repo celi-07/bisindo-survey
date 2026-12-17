@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Data penilaian BISINDO</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 760px; }
+    .screen { padding-bottom: var(--foot); }
+    #login { display: grid; gap: 14px; }
+    #data { display: grid; gap: 20px; }
+    .tools { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    #people { display: grid; gap: 14px; }
+    .person { display: grid; gap: 14px; padding: 18px; border-radius: 20px; background: var(--card); }
+    .person header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+    .person dl { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+    .person dt { color: var(--soft); }
+    .person dd { margin: 0; overflow-wrap: anywhere; }
+    .person a { color: var(--valid); font-weight: 700; }
+    .decision { display: flex; flex-wrap: wrap; gap: 8px; }
+    .decision button { min-height: 48px; padding: 8px 18px; border: 0; border-radius: 24px; background: var(--ground); font-weight: 700; }
+    .decision button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen">
+      <h1>Data penilaian</h1>
+      <p class="error" id="error" role="alert" hidden></p>
+      <form id="login">
+        <label class="field"><span>Sandi peneliti</span><input id="password" type="password" autocomplete="current-password"></label>
+        <button class="button primary">Buka</button>
+      </form>
+      <div id="data" hidden>
+        <div class="tools">
+          <button type="button" class="button primary" id="exportApproved">Unduh JSON yang disetujui</button>
+          <button type="button" class="button secondary" id="exportAll">Unduh semua JSON</button>
+        </div>
+        <p class="note">Lihat video perkenalan dan tes isyarat, lalu setujui atau tolak setiap orang. Tes hanya petunjuk, karena isyarat bisa berbeda di setiap daerah.</p>
+        <div id="people"></div>
+      </div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

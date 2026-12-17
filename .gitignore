@@ -1,0 +1,5 @@
+# Access codes, admin password, quiz answers and raters' data never go to GitHub.
+private/
+node_modules/
+__pycache__/
+*.log

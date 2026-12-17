@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "survey", "runtimeExecutable": "node", "runtimeArgs": ["tools/dev-server.mjs", "8741"], "port": 8741 },
+    { "name": "preview", "runtimeExecutable": "node", "runtimeArgs": ["tools/dev-server.mjs", "8742", "--preview"], "port": 8742 }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+ "sampleId": "ac4797d651be",
+ "seed": 837123317,
+ "videosPerWord": 3,
+ "videoCount": 120,
+ "items": [
+  {
+   "id": 0,
+   "word": "Apa",
+   "file": "Apa_043.mp4",
+   "src": "media/001-4ad24e22.mp4"
+  },
+  {
+   "id": 1,
+   "word": "Apa",
+   "file": "Apa_046.mp4",
+   "src": "media/002-c77e9c20.mp4"
+  },
+  {
+   "id": 2,
+   "word": "Apa",
+   "file": "Apa_060.mp4",
+   "src": "media/003-d7bf2037.mp4"
+  },
+  {
+   "id": 3,
+   "word": "Apa Kabar",
+   "file": "Apa Kabar/Apa Kabar_041.mp4",
+   "src": "media/004-c2db8cb7.mp4"
+  },
+  {
+   "id": 4,
+   "word": "Apa Kabar",
+   "file": "Apa Kabar/Apa Kabar_043.mp4",
+   "src": "media/005-4b0c6913.mp4"
+  },
+  {
+   "id": 5,
+   "word": "Apa Kabar",
+   "file": "Apa Kabar/Apa Kabar_059.mp4",
+   "src": "media/006-04d91dac.mp4"
+  },
+  {
+   "id": 6,
+   "word": "Bagaimana",
+   "file": "Bagaimana_048.mp4",
+   "src": "media/007-9a22aeaf.mp4"
+  },
+  {
+   "id": 7,
+   "word": "Bagaimana",
+   "file": "Bagaimana_053.mp4",
+   "src": "media/008-6758219e.mp4"
+  },
+  {
+   "id": 8,
+   "word": "Bagaimana",
+   "file": "Bagaimana_055.mp4",
+   "src": "media/009-124187f4.mp4"
+  },
+  {
+   "id": 9,
+   "word": "Baik",
+   "file": "Baik_043.mp4",
+   "src": "media/010-0f931ec8.mp4"
+  },
+  {
+   "id": 10,
+   "word": "Baik",
+   "file": "Baik_050.mp4",
+   "src": "media/011-5e62e7d3.mp4"
+  },
+  {
+   "id": 11,
+   "word": "Baik",
+   "file": "Baik_052.mp4",
+   "src": "media/012-7275449e.mp4"
+  },
+  {
+   "id": 12,
+   "word": "Belajar",
+   "file": "Belajar/Belajar_043.mp4",
+   "src": "media/013-95fd4b1e.mp4"
+  },
+  {
+   "id": 13,
+   "word": "Belajar",
+   "file": "Belajar/Belajar_053.mp4",
+   "src": "media/014-459be81d.mp4"
+  },
+  {
+   "id": 14,
+   "word": "Belajar",
+   "file": "Belajar/Belajar_058.mp4",
+   "src": "media/015-9c2202ac.mp4"
+  },
+  {
+   "id": 15,
+   "word": "Berapa",
+   "file": "Berapa/Berapa_048.mp4",
+   "src": "media/016-dd5bd7e2.mp4"
+  },
+  {
+   "id": 16,
+   "word": "Berapa",
+   "file": "Berapa/Berapa_050.mp4",
+   "src": "media/017-497bd8b9.mp4"
+  },
+  {
+   "id": 17,
+   "word": "Berapa",
+   "file": "Berapa/Berapa_054.mp4",
+   "src": "media/018-f6f8bd41.mp4"
+  },
+  {
+   "id": 18,
+   "word": "Berdiri",
+   "file": "Berdiri/Berdiri_051.mp4",
+   "src": "media/019-f6dadde2.mp4"
+  },
+  {
+   "id": 19,
+   "word": "Berdiri",
+   "file": "Berdiri/Berdiri_053.mp4",
+   "src": "media/020-c1cab6b9.mp4"
+  },
+  {
+   "id": 20,
+   "word": "Berdiri",
+   "file": "Berdiri/Berdiri_054.mp4",
+   "src": "media/021-1ec62b48.mp4"
+  },
+  {
+   "id": 21,
+   "word": "Bingung",
+   "file": "Bingung/Bingung_044.mp4",
+   "src": "media/022-03ed92d4.mp4"
+  },
+  {
+   "id": 22,
+   "word": "Bingung",
+   "file": "Bingung/Bingung_048.mp4",
+   "src": "media/023-6e2d126a.mp4"
+  },
+  {
+   "id": 23,
+   "word": "Bingung",
+   "file": "Bingung/Bingung_060.mp4",
+   "src": "media/024-df964cd9.mp4"
+  },
+  {
+   "id": 24,
+   "word": "Dia",
+   "file": "Dia/Dia_042.mp4",
+   "src": "media/025-09d65809.mp4"
+  },
+  {
+   "id": 25,
+   "word": "Dia",
+   "file": "Dia/Dia_054.mp4",
+   "src": "media/026-19620f53.mp4"
+  },
+  {
+   "id": 26,
+   "word": "Dia",
+   "file": "Dia/Dia_060.mp4",
+   "src": "media/027-f52d7a29.mp4"
+  },
+  {
+   "id": 27,
+   "word": "Dimana",
+   "file": "Dimana/Dimana_041.mp4",
+   "src": "media/028-9caf9eaa.mp4"
+  },
+  {
+   "id": 28,
+   "word": "Dimana",
+   "file": "Dimana/Dimana_044.mp4",
+   "src": "media/029-235a2fab.mp4"
+  },
+  {
+   "id": 29,
+   "word": "Dimana",
+   "file": "Dimana/Dimana_054.mp4",
+   "src": "media/030-dc777d18.mp4"
+  },
+  {
+   "id": 30,
+   "word": "Duduk",
+   "file": "Duduk/Duduk_043.mp4",
+   "src": "media/031-3ccfbfe7.mp4"
+  },
+  {
+   "id": 31,
+   "word": "Duduk",
+   "file": "Duduk/Duduk_048.mp4",
+   "src": "media/032-7af97f11.mp4"
+  },
+  {
+   "id": 32,
+   "word": "Duduk",
+   "file": "Duduk/Duduk_058.mp4",
+   "src": "media/033-63d7e924.mp4"
+  },
+  {
+   "id": 33,
+   "word": "Halo",
+   "file": "Halo/Halo_041.mp4",
+   "src": "media/034-7e251ec8.mp4"
+  },
+  {
+   "id": 34,
+   "word": "Halo",
+   "file": "Halo/Halo_044.mp4",
+   "src": "media/035-967b6a6c.mp4"
+  },
+  {
+   "id": 35,
+   "word": "Halo",
+   "file": "Halo/Halo_060.mp4",
+   "src": "media/036-dfbd8d85.mp4"
+  },
+  {
+   "id": 36,
+   "word": "Kalian",
+   "file": "Kalian/Kalian_043.mp4",
+   "src": "media/037-9552f2a4.mp4"
+  },
+  {
+   "id": 37,
+   "word": "Kalian",
+   "file": "Kalian/Kalian_045.mp4",
+   "src": "media/038-61f75cb9.mp4"
+  },
+  {
+   "id": 38,
+   "word": "Kalian",
+   "file": "Kalian/Kalian_047.mp4",
+   "src": "media/039-d0c52233.mp4"
+  },
+  {
+   "id": 39,
+   "word": "Kami",
+   "file": "Kami/Kami_041.mp4",
+   "src": "media/040-bae78787.mp4"
+  },
+  {
+   "id": 40,
+   "word": "Kami",
+   "file": "Kami/Kami_044.mp4",
+   "src": "media/041-46889107.mp4"
+  },
+  {
+   "id": 41,
+   "word": "Kami",
+   "file": "Kami/Kami_059.mp4",
+   "src": "media/042-3272acb3.mp4"
+  },
+  {
+   "id": 42,
+   "word": "Kamu",
+   "file": "Kamu/Kamu_051.mp4",
+   "src": "media/043-13716f4a.mp4"
+  },
+  {
+   "id": 43,
+   "word": "Kamu",
+   "file": "Kamu/Kamu_056.mp4",
+   "src": "media/044-dc6aad1b.mp4"
+  },
+  {
+   "id": 44,
+   "word": "Kamu",
+   "file": "Kamu/Kamu_059.mp4",
+   "src": "media/045-f3aed84e.mp4"
+  },
+  {
+   "id": 45,
+   "word": "Kapan",
+   "file": "Kapan/Kapan_051.mp4",
+   "src": "media/046-9cfecab1.mp4"
+  },
+  {
+   "id": 46,
+   "word": "Kapan",
+   "file": "Kapan/Kapan_053.mp4",
+   "src": "media/047-921467ff.mp4"
+  },
+  {
+   "id": 47,
+   "word": "Kapan",
+   "file": "Kapan/Kapan_056.mp4",
+   "src": "media/048-1582ab7f.mp4"
+  },
+  {
+   "id": 48,
+   "word": "Kemana",
+   "file": "Kemana/Kemana_047.mp4",
+   "src": "media/049-50f8e2e7.mp4"
+  },
+  {
+   "id": 49,
+   "word": "Kemana",
+   "file": "Kemana/Kemana_049.mp4",
+   "src": "media/050-401ce139.mp4"
+  },
+  {
+   "id": 50,
+   "word": "Kemana",
+   "file": "Kemana/Kemana_051.mp4",
+   "src": "media/051-0f2323ae.mp4"
+  },
+  {
+   "id": 51,
+   "word": "Kita",
+   "file": "Kita/Kita_043.mp4",
+   "src": "media/052-7408bac5.mp4"
+  },
+  {
+   "id": 52,
+   "word": "Kita",
+   "file": "Kita/Kita_047.mp4",
+   "src": "media/053-10788bed.mp4"
+  },
+  {
+   "id": 53,
+   "word": "Kita",
+   "file": "Kita/Kita_048.mp4",
+   "src": "media/054-403776f3.mp4"
+  },
+  {
+   "id": 54,
+   "word": "Makan",
+   "file": "Makan/Makan_046.mp4",
+   "src": "media/055-d7fac673.mp4"
+  },
+  {
+   "id": 55,
+   "word": "Makan",
+   "file": "Makan/Makan_047.mp4",
+   "src": "media/056-bc6a2b10.mp4"
+  },
+  {
+   "id": 56,
+   "word": "Makan",
+   "file": "Makan/Makan_055.mp4",
+   "src": "media/057-53c99144.mp4"
+  },
+  {
+   "id": 57,
+   "word": "Mandi",
+   "file": "Mandi/Mandi_048.mp4",
+   "src": "media/058-cbf717fb.mp4"
+  },
+  {
+   "id": 58,
+   "word": "Mandi",
+   "file": "Mandi/Mandi_055.mp4",
+   "src": "media/059-cf988bed.mp4"
+  },
+  {
+   "id": 59,
+   "word": "Mandi",
+   "file": "Mandi/Mandi_057.mp4",
+   "src": "media/060-469268dd.mp4"
+  },
+  {
+   "id": 60,
+   "word": "Marah",
+   "file": "Marah/Marah_044.mp4",
+   "src": "media/061-107a5e13.mp4"
+  },
+  {
+   "id": 61,
+   "word": "Marah",
+   "file": "Marah/Marah_049.mp4",
+   "src": "media/062-da43d8d7.mp4"
+  },
+  {
+   "id": 62,
+   "word": "Marah",
+   "file": "Marah/Marah_053.mp4",
+   "src": "media/063-e4e14d4c.mp4"
+  },
+  {
+   "id": 63,
+   "word": "Melihat",
+   "file": "Melihat/Melihat_042.mp4",
+   "src": "media/064-a4a21b9b.mp4"
+  },
+  {
+   "id": 64,
+   "word": "Melihat",
+   "file": "Melihat/Melihat_047.mp4",
+   "src": "media/065-698925d1.mp4"
+  },
+  {
+   "id": 65,
+   "word": "Melihat",
+   "file": "Melihat/Melihat_060.mp4",
+   "src": "media/066-1fda4ed7.mp4"
+  },
+  {
+   "id": 66,
+   "word": "Membaca",
+   "file": "Membaca/Membaca_042.mp4",
+   "src": "media/067-51576a3e.mp4"
+  },
+  {
+   "id": 67,
+   "word": "Membaca",
+   "file": "Membaca/Membaca_048.mp4",
+   "src": "media/068-af087ba9.mp4"
+  },
+  {
+   "id": 68,
+   "word": "Membaca",
+   "file": "Membaca/Membaca_051.mp4",
+   "src": "media/069-f493c158.mp4"
+  },
+  {
+   "id": 69,
+   "word": "Menulis",
+   "file": "Menulis/Menulis_042.mp4",
+   "src": "media/070-a442bdb4.mp4"
+  },
+  {
+   "id": 70,
+   "word": "Menulis",
+   "file": "Menulis/Menulis_043.mp4",
+   "src": "media/071-ce3f98dc.mp4"
+  },
+  {
+   "id": 71,
+   "word": "Menulis",
+   "file": "Menulis/Menulis_045.mp4",
+   "src": "media/072-e0a94367.mp4"
+  },
+  {
+   "id": 72,
+   "word": "Mereka",
+   "file": "Mereka/Mereka_043.mp4",
+   "src": "media/073-e49ec6e6.mp4"
+  },
+  {
+   "id": 73,
+   "word": "Mereka",
+   "file": "Mereka/Mereka_049.mp4",
+   "src": "media/074-bed71d12.mp4"
+  },
+  {
+   "id": 74,
+   "word": "Mereka",
+   "file": "Mereka/Mereka_060.mp4",
+   "src": "media/075-22eee8b4.mp4"
+  },
+  {
+   "id": 75,
+   "word": "Minum",
+   "file": "Minum/Minum_048.mp4",
+   "src": "media/076-85c34522.mp4"
+  },
+  {
+   "id": 76,
+   "word": "Minum",
+   "file": "Minum/Minum_049.mp4",
+   "src": "media/077-3bd14a11.mp4"
+  },
+  {
+   "id": 77,
+   "word": "Minum",
+   "file": "Minum/Minum_050.mp4",
+   "src": "media/078-e2984701.mp4"
+  },
+  {
+   "id": 78,
+   "word": "Pendek",
+   "file": "Pendek/Pendek_042.mp4",
+   "src": "media/079-6915da1c.mp4"
+  },
+  {
+   "id": 79,
+   "word": "Pendek",
+   "file": "Pendek/Pendek_043.mp4",
+   "src": "media/080-ac44baf8.mp4"
+  },
+  {
+   "id": 80,
+   "word": "Pendek",
+   "file": "Pendek/Pendek_060.mp4",
+   "src": "media/081-33aafb61.mp4"
+  },
+  {
+   "id": 81,
+   "word": "Ramah",
+   "file": "Ramah/Ramah_051.mp4",
+   "src": "media/082-14ddebf5.mp4"
+  },
+  {
+   "id": 82,
+   "word": "Ramah",
+   "file": "Ramah/Ramah_053.mp4",
+   "src": "media/083-11d84089.mp4"
+  },
+  {
+   "id": 83,
+   "word": "Ramah",
+   "file": "Ramah/Ramah_058.mp4",
+   "src": "media/084-239b27e6.mp4"
+  },
+  {
+   "id": 84,
+   "word": "Sabar",
+   "file": "Sabar/Sabar_045.mp4",
+   "src": "media/085-b48c23e7.mp4"
+  },
+  {
+   "id": 85,
+   "word": "Sabar",
+   "file": "Sabar/Sabar_056.mp4",
+   "src": "media/086-a9b11d5d.mp4"
+  },
+  {
+   "id": 86,
+   "word": "Sabar",
+   "file": "Sabar/Sabar_058.mp4",
+   "src": "media/087-b8385df6.mp4"
+  },
+  {
+   "id": 87,
+   "word": "Saya",
+   "file": "Saya/Saya_044.mp4",
+   "src": "media/088-653154d6.mp4"
+  },
+  {
+   "id": 88,
+   "word": "Saya",
+   "file": "Saya/Saya_049.mp4",
+   "src": "media/089-fa057ea8.mp4"
+  },
+  {
+   "id": 89,
+   "word": "Saya",
+   "file": "Saya/Saya_053.mp4",
+   "src": "media/090-654d3120.mp4"
+  },
+  {
+   "id": 90,
+   "word": "Sedih",
+   "file": "Sedih/Sedih_044.mp4",
+   "src": "media/091-224dc765.mp4"
+  },
+  {
+   "id": 91,
+   "word": "Sedih",
+   "file": "Sedih/Sedih_050.mp4",
+   "src": "media/092-155cc765.mp4"
+  },
+  {
+   "id": 92,
+   "word": "Sedih",
+   "file": "Sedih/Sedih_054.mp4",
+   "src": "media/093-2066730d.mp4"
+  },
+  {
+   "id": 93,
+   "word": "Selamat Malam",
+   "file": "Selamat Malam/Selamat Malam_041.mp4",
+   "src": "media/094-a7cfc5c6.mp4"
+  },
+  {
+   "id": 94,
+   "word": "Selamat Malam",
+   "file": "Selamat Malam/Selamat Malam_050.mp4",
+   "src": "media/095-8680a8cc.mp4"
+  },
+  {
+   "id": 95,
+   "word": "Selamat Malam",
+   "file": "Selamat Malam/Selamat Malam_057.mp4",
+   "src": "media/096-900fe36b.mp4"
+  },
+  {
+   "id": 96,
+   "word": "Selamat Pagi",
+   "file": "Selamat Pagi/Selamat Pagi_045.mp4",
+   "src": "media/097-8a93a25a.mp4"
+  },
+  {
+   "id": 97,
+   "word": "Selamat Pagi",
+   "file": "Selamat Pagi/Selamat Pagi_047.mp4",
+   "src": "media/098-d6711234.mp4"
+  },
+  {
+   "id": 98,
+   "word": "Selamat Pagi",
+   "file": "Selamat Pagi/Selamat Pagi_052.mp4",
+   "src": "media/099-b38767f6.mp4"
+  },
+  {
+   "id": 99,
+   "word": "Selamat Siang",
+   "file": "Selamat Siang/Selamat Siang_042.mp4",
+   "src": "media/100-663f0cfb.mp4"
+  },
+  {
+   "id": 100,
+   "word": "Selamat Siang",
+   "file": "Selamat Siang/Selamat Siang_044.mp4",
+   "src": "media/101-6bf0d162.mp4"
+  },
+  {
+   "id": 101,
+   "word": "Selamat Siang",
+   "file": "Selamat Siang/Selamat Siang_045.mp4",
+   "src": "media/102-6f978078.mp4"
+  },
+  {
+   "id": 102,
+   "word": "Selamat Sore",
+   "file": "Selamat Sore/Selamat Sore_053.mp4",
+   "src": "media/103-7d419ed7.mp4"
+  },
+  {
+   "id": 103,
+   "word": "Selamat Sore",
+   "file": "Selamat Sore/Selamat Sore_054.mp4",
+   "src": "media/104-e0622bd1.mp4"
+  },
+  {
+   "id": 104,
+   "word": "Selamat Sore",
+   "file": "Selamat Sore/Selamat Sore_055.mp4",
+   "src": "media/105-48c512f2.mp4"
+  },
+  {
+   "id": 105,
+   "word": "Senang",
+   "file": "Senang/Senang_041.mp4",
+   "src": "media/106-babe1c77.mp4"
+  },
+  {
+   "id": 106,
+   "word": "Senang",
+   "file": "Senang/Senang_055.mp4",
+   "src": "media/107-5c9ff1b8.mp4"
+  },
+  {
+   "id": 107,
+   "word": "Senang",
+   "file": "Senang/Senang_057.mp4",
+   "src": "media/108-92b399b2.mp4"
+  },
+  {
+   "id": 108,
+   "word": "Siapa",
+   "file": "Siapa/Siapa_044.mp4",
+   "src": "media/109-84e0573c.mp4"
+  },
+  {
+   "id": 109,
+   "word": "Siapa",
+   "file": "Siapa/Siapa_050.mp4",
+   "src": "media/110-1b673481.mp4"
+  },
+  {
+   "id": 110,
+   "word": "Siapa",
+   "file": "Siapa/Siapa_052.mp4",
+   "src": "media/111-3771a7ff.mp4"
+  },
+  {
+   "id": 111,
+   "word": "Terima Kasih",
+   "file": "Terima Kasih/Terima Kasih_051.mp4",
+   "src": "media/112-8721cfc3.mp4"
+  },
+  {
+   "id": 112,
+   "word": "Terima Kasih",
+   "file": "Terima Kasih/Terima Kasih_060.mp4",
+   "src": "media/113-b80193a5.mp4"
+  },
+  {
+   "id": 113,
+   "word": "Terima Kasih",
+   "file": "Terima Kasih/Terima Kasih_061.mp4",
+   "src": "media/114-4b88672c.mp4"
+  },
+  {
+   "id": 114,
+   "word": "Tidur",
+   "file": "Tidur/Tidur_047.mp4",
+   "src": "media/115-da419deb.mp4"
+  },
+  {
+   "id": 115,
+   "word": "Tidur",
+   "file": "Tidur/Tidur_053.mp4",
+   "src": "media/116-f7c24d49.mp4"
+  },
+  {
+   "id": 116,
+   "word": "Tidur",
+   "file": "Tidur/Tidur_060.mp4",
+   "src": "media/117-c41ecba7.mp4"
+  },
+  {
+   "id": 117,
+   "word": "Tinggi",
+   "file": "Tinggi/Tinggi_043.mp4",
+   "src": "media/118-d5cc409f.mp4"
+  },
+  {
+   "id": 118,
+   "word": "Tinggi",
+   "file": "Tinggi/Tinggi_053.mp4",
+   "src": "media/119-aa00d69c.mp4"
+  },
+  {
+   "id": 119,
+   "word": "Tinggi",
+   "file": "Tinggi/Tinggi_056.mp4",
+   "src": "media/120-82dee354.mp4"
+  }
+ ]
+}
