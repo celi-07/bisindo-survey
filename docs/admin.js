@@ -36,18 +36,6 @@ function element(tag, text = "", className = "") {
   return node;
 }
 
-function introNode(check) {
-  if (check.introMethod === "videocall") return "Minta video call. Hubungi orang ini.";
-  if (!check.introUrl) return "Belum ada";
-  const box = element("span");
-  const link = element("a", "Lihat video");
-  link.href = check.introUrl;
-  link.target = "_blank";
-  link.rel = "noopener";
-  box.append(link, ` Harus menunjukkan: ${check.introPrompt}.`);
-  return box;
-}
-
 function person(row, videoCount) {
   const { rater, verification: check } = row;
   const card = element("article", "", "person");
@@ -70,10 +58,6 @@ function person(row, videoCount) {
   add("Keahlian", join(rater.expertRole, rater.organization, rater.proof));
   add("Komunitas", rater.community);
   add("Kode", check.code);
-  add("Tes isyarat", check.quizScore === null ? "Belum" : `${check.quizScore} dari ${check.quizTotal} cocok`);
-  add("Tidak cocok", check.quizAnswers.filter((item) => item.answer !== item.shown)
-    .map((item) => `${item.shown} dijawab ${item.answer || "tidak tahu"}`).join("; "));
-  add("Perkenalan", introNode(check));
   if (check.medianWatchMs !== null) {
     add("Waktu", `${(check.medianWatchMs / 1000).toFixed(1)} detik per video${check.medianWatchMs < 2000 ? " (terlalu cepat)" : ""}`);
   }

@@ -36,28 +36,22 @@ export function loadBackend(password) {
       }),
     };
   };
-  const files = [];
-  const props = {};
-  const folder = { getId: () => "folder", createFile: (blob) => { files.push(blob); return { getUrl: () => `https://drive.example/${files.length}` }; } };
   const context = vm.createContext({
     console,
     SpreadsheetApp: { flush() {}, getActiveSpreadsheet: () => ({ getSheetByName: (n) => sheets[n] ?? null, insertSheet: (n) => (sheets[n] = makeSheet()) }) },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: (t) => ({ body: t, setMimeType() { return this; } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; } }) },
-    DriveApp: { createFolder: () => folder, getFolderById: () => folder },
     Utilities: {
       getUuid: () => crypto.randomUUID(), sleep() {},
       DigestAlgorithm: { SHA_256: "sha256" }, Charset: { UTF_8: "utf8" },
       computeDigest: (a, v) => crypto.createHash(a).update(v, "utf8").digest(),
-      base64Encode: (b) => Buffer.from(b).toString("base64"), base64Decode: (s) => Buffer.from(s, "base64"),
-      newBlob: (bytes, mime, name) => ({ bytes, mime, name }),
+      base64Encode: (b) => Buffer.from(b).toString("base64"),
     },
   });
   vm.runInContext(fs.readFileSync(path.join(root, "private", "Code-siap-tempel.gs"), "utf8"), context);
   if (password) vm.runInContext(`PRIVATE.adminPassword = ${JSON.stringify(password)}`, context);
   const call = (body) => JSON.parse(context.doPost({ postData: { contents: JSON.stringify(body) } }).body);
-  return { call, sheets, files };
+  return { call, sheets };
 }
 
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".mp4": "video/mp4", ".svg": "image/svg+xml" };

@@ -23,15 +23,14 @@ Tidak ada situs yang bisa membuktikan hal ini sendiri, jadi peneliti yang memutu
 
 1. **Kode undangan.** Satu kode untuk satu orang yang dikenal peneliti atau komunitas.
 2. **Profil.** Riwayat memakai BISINDO, daerah, komunitas, dan lembaga atau sertifikat untuk pakar.
-3. **Tes isyarat.** Lima video di luar 120 video survei. Skornya hanya petunjuk, karena isyarat bisa berbeda di setiap daerah.
-4. **Video perkenalan.** Nama, kota, dan angka acak dalam BISINDO, atau video call dengan peneliti.
-5. **Keputusan peneliti.** Setujui atau tolak setiap orang di halaman peneliti.
+3. **Kontak.** Peneliti bisa menghubungi orangnya lewat WhatsApp atau email, misalnya untuk video call singkat.
+4. **Keputusan peneliti.** Setujui atau tolak setiap orang di halaman peneliti.
 
 **Unduh JSON yang disetujui** hanya berisi orang yang disetujui, tanpa uji coba.
 
 ## Pengembangan
 
-Butuh Node, serta Python dengan ffmpeg atau `imageio-ffmpeg`. Folder `private/` berisi kode, sandi, dan kunci tes, dan tidak pernah masuk ke GitHub.
+Butuh Node, serta Python dengan ffmpeg atau `imageio-ffmpeg`. Folder `private/` berisi kode dan sandi, dan tidak pernah masuk ke GitHub.
 
 ```
 node tools/dev-server.mjs      # situs dan backend tiruan di http://127.0.0.1:8741

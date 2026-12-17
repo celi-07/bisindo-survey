@@ -17,7 +17,7 @@
 
   <header class="steps" id="steps" hidden>
     <button type="button" class="icon-button" id="stepBack" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-    <div class="step-track" id="stepTrack" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-label="Langkah"></div>
+    <div class="step-track" id="stepTrack" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-label="Langkah"></div>
     <span class="step-count" id="stepCount"></span>
   </header>
 
@@ -101,37 +101,10 @@
         <label class="field"><span>Nomor sertifikat atau tautan profil <i>(boleh kosong)</i></span><input id="proof" maxlength="200" autocapitalize="none"></label>
       </div>
       <label class="field"><span>Komunitas Tuli <i>(boleh kosong)</i></span><input id="community" maxlength="120" placeholder="Misalnya Gerkatin"></label>
-      <label class="consent"><input type="checkbox" id="consent"><span>Data saya benar. Saya setuju jawaban saya dipakai untuk penelitian ini. Nama, kontak, dan video perkenalan hanya dilihat peneliti.</span></label>
+      <label class="consent"><input type="checkbox" id="consent"><span>Data saya benar. Saya setuju jawaban saya dipakai untuk penelitian ini. Nama dan kontak hanya dilihat peneliti.</span></label>
       <p class="error" role="alert" hidden></p>
       <div class="dock"><button class="button primary">Lanjut</button></div>
     </form>
-
-    <section class="screen" data-screen="quiz" data-step="4" hidden>
-      <h1>Isyarat apa ini?</h1>
-      <p class="lead"><span id="quizCount"></span> Tidak apa-apa jika di daerah Anda berbeda.</p>
-      <div class="quiz-video"><video id="quizVideo" muted loop playsinline></video></div>
-      <div class="quiz-options" id="quizOptions"></div>
-      <button type="button" class="button text" id="quizUnknown">Saya tidak tahu isyarat ini</button>
-      <p class="error" role="alert" hidden></p>
-    </section>
-
-    <section class="screen" data-screen="intro" data-step="5" hidden>
-      <h1>Perkenalkan diri dengan BISINDO</h1>
-      <p class="lead">Rekam paling lama 15 detik. Peneliti melihat video ini untuk memastikan Anda memakai BISINDO.</p>
-      <ol class="intro-prompt" id="introPrompt"></ol>
-      <div class="camera" id="camera" data-state="idle">
-        <video id="cameraVideo" playsinline muted></video>
-        <div class="camera-idle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></svg><span>Wajah dan kedua tangan harus terlihat</span></div>
-        <span class="camera-time" id="cameraTime"></span>
-      </div>
-      <p class="error" role="alert" hidden></p>
-      <div class="dock">
-        <button type="button" class="button primary" id="cameraButton">Buka kamera</button>
-        <button type="button" class="button secondary" id="retakeButton" hidden>Rekam ulang</button>
-        <button type="button" class="button text" id="videocallButton">Pilih video call dengan peneliti</button>
-        <input type="file" id="introFile" accept="video/*" capture="user" hidden>
-      </div>
-    </section>
 
     <section class="rate" data-screen="rate" hidden>
       <div class="rate-top">

@@ -4,9 +4,8 @@ import fs from "node:fs";
 import { loadBackend } from "./dev-server.mjs";
 
 const settings = JSON.parse(fs.readFileSync(new URL("../private/settings.json", import.meta.url)));
-const key = JSON.parse(fs.readFileSync(new URL("../private/quiz-key.json", import.meta.url)));
 const code = settings.accessCodes.find((c) => !c.startsWith("TEST-"));
-const { call, files, sheets } = loadBackend();
+const { call, sheets } = loadBackend();
 const person = { action: "start", code, role: "deaf", name: "=HYPERLINK(1)", city: "Bandung", contact: "+62 812-0000-0000", consent: true, profile: { dialect: "Bandung" } };
 
 assert.match(call({ ...person, code: "SALAH" }).error, /Kode tidak dikenal/);
@@ -16,13 +15,6 @@ const { session } = call(person);
 const sessionId = session.sessionId;
 assert.equal(call({ ...person, contact: "0812 0000 0000", code: code.toLowerCase() }).session.sessionId, sessionId, "0812 and +62812 are the same person");
 assert.match(call({ ...person, contact: "089911112222" }).error, /sudah dipakai/);
-
-const answers = Object.fromEntries(Object.entries(key).map(([id, v], i) => [id, i ? v.word : "Salah"]));
-assert.deepEqual(call({ action: "quiz", sessionId, answers }), { ok: true }, "score is not revealed");
-assert.equal(call({ action: "quiz", sessionId, answers: {} }).ok, true);
-assert.match(call({ action: "intro", sessionId, mime: "text/html", data: "AAAA" }).error, /Video/);
-assert.equal(call({ action: "intro", sessionId, mime: "video/webm;codecs=vp8", data: "AAAA", prompt: "p" }).ok, true);
-assert.equal(files.length, 1);
 
 const rate = (ratings) => call({ action: "rate", sessionId, ratings });
 assert.match(rate([{ videoId: 1, verdict: "invalid", reason: " " }]).error, /alasan/);
@@ -44,7 +36,7 @@ let all = admin("adminExport").export;
 assert.equal(all.count, 2);
 assert.equal(all.responses[0].rater.name, "=HYPERLINK(1)");
 assert.equal(all.responses[0].rater.contact, "+62 812-0000-0000");
-assert.equal(all.responses[0].verification.quizScore, 4);
+assert.equal(all.responses[0].verification.review, "menunggu");
 assert.equal(all.responses[1].test, true);
 assert.equal(admin("adminExport", { approvedOnly: true }).export.count, 0);
 admin("adminReview", { sessionId, review: "disetujui", note: "ok" });

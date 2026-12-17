@@ -26,8 +26,6 @@ DOCS = ROOT / "docs"
 MEDIA = DOCS / "media"
 PRIVATE = ROOT / "private"
 MANIFEST = DOCS / "manifest.json"
-QUIZ = DOCS / "quiz.json"
-QUIZ_KEY = PRIVATE / "quiz-key.json"
 SETTINGS = PRIVATE / "settings.json"
 PER_WORD = 3
 
@@ -63,23 +61,6 @@ def draw_sample(dataset: Path) -> dict:
     return {"sampleId": secrets.token_hex(6), "seed": seed, "videosPerWord": PER_WORD, "videoCount": len(items), "items": items}
 
 
-def draw_quiz(dataset: Path, manifest: dict) -> None:
-    """Quiz clips are never among the rated clips, and their names give nothing away."""
-    rated = {item["file"] for item in manifest["items"]}
-    words = find_words(dataset)
-    questions, key = [], {}
-    # The quiz words stay in private/settings.json: this repository is public.
-    for word, others in load(SETTINGS)["quizWords"].items():
-        spare = [p for p in words[word] if p.relative_to(dataset).as_posix() not in rated]
-        options = [word, *others]
-        secrets.SystemRandom().shuffle(options)
-        identity = "q" + secrets.token_hex(4)
-        questions.append({"id": identity, "src": f"media/{identity}.mp4", "options": options})
-        key[identity] = {"word": word, "file": secrets.choice(spare).relative_to(dataset).as_posix()}
-    save(QUIZ, questions)
-    save(QUIZ_KEY, key)
-
-
 def ffmpeg() -> str:
     found = shutil.which("ffmpeg")
     if found:
@@ -108,11 +89,7 @@ def build_media() -> None:
     if not MANIFEST.exists():
         save(MANIFEST, draw_sample(dataset))
     manifest = load(MANIFEST)
-    if not QUIZ.exists() or not QUIZ_KEY.exists():
-        draw_quiz(dataset, manifest)
-    key = load(QUIZ_KEY)
     jobs = [(dataset / i["file"], DOCS / i["src"]) for i in manifest["items"]]
-    jobs += [(dataset / key[q["id"]]["file"], DOCS / q["src"]) for q in load(QUIZ)]
     MEDIA.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(3) as pool:
         list(pool.map(lambda job: compress(*job), jobs))
@@ -121,7 +98,7 @@ def build_media() -> None:
         if stale.name not in wanted:
             stale.unlink()
     size = sum(p.stat().st_size for p in MEDIA.glob("*.mp4"))
-    print(f"{len(manifest['items'])} clips + {len(key)} quiz clips, {size / 1e6:.0f} MB")
+    print(f"{len(manifest['items'])} clips, {size / 1e6:.0f} MB")
 
 
 def build_backend() -> None:
@@ -131,7 +108,6 @@ def build_backend() -> None:
         "adminPassword": settings["adminPassword"],
         "sampleId": manifest["sampleId"],
         "videos": [[i["word"], i["file"]] for i in manifest["items"]],
-        "quizKey": {k: v["word"] for k, v in load(QUIZ_KEY).items()},
     }
     logic = (ROOT / "backend" / "Code.gs").read_text(encoding="utf-8")
     target = PRIVATE / "Code-siap-tempel.gs"

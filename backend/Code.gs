@@ -4,6 +4,7 @@
  * tempel private/Code-siap-tempel.gs, yang menambahkan konstanta PRIVATE di atasnya.
  */
 
+// Kolom quiz* dan intro* tidak dipakai lagi, tetapi tetap ada agar cocok dengan Sheet yang sudah berisi data.
 const SHEETS = {
   raters: ["Penilai", [
     "sessionId", "sampleId", "code", "test", "role", "name", "city", "contact", "profile",
@@ -14,7 +15,6 @@ const SHEETS = {
 };
 const ROLES = ["deaf", "expert", "both"];
 const REVIEWS = ["menunggu", "disetujui", "ditolak"];
-const MAX_VIDEO_CHARS = 36 * 1024 * 1024;
 
 function doGet() {
   return reply({ ok: true, service: "bisindo-survey" });
@@ -24,7 +24,7 @@ function doPost(event) {
   try {
     const body = JSON.parse(event.postData.contents);
     const actions = {
-      start, session: resume, quiz, intro, rate,
+      start, session: resume, rate,
       adminList, adminReview, adminExport,
     };
     if (!Object.prototype.hasOwnProperty.call(actions, body.action)) fail("Permintaan tidak dikenal.");
@@ -148,8 +148,6 @@ function publicSession(row, ratings) {
     sessionId: row.sessionId,
     sampleId: row.sampleId,
     name: row.name,
-    quizDone: row.quizScore !== "",
-    introDone: row.introMethod !== "",
     ratings: ratings || [],
   };
 }
@@ -182,8 +180,7 @@ function start(body) {
     const row = {
       sessionId: Utilities.getUuid(), sampleId: PRIVATE.sampleId, code, test, role: body.role,
       name: text(body.name, 80, "nama", true), city: text(body.city, 80, "kota", true), contact,
-      profile: JSON.stringify(profile), quizScore: "", quizTotal: "", quizAnswers: "",
-      introMethod: "", introPrompt: "", introUrl: "", review: "menunggu", reviewNote: "",
+      profile: JSON.stringify(profile), review: "menunggu", reviewNote: "",
       consentAt: new Date().toISOString(), startedAt: new Date().toISOString(),
     };
     append("raters", [row]);
@@ -194,51 +191,6 @@ function start(body) {
 function resume(body) {
   const row = findRater(body.sessionId);
   return { session: publicSession(row, ratingsBySession()[row.sessionId]) };
-}
-
-// The score is evidence for the researcher. It never blocks anyone, because
-// BISINDO differs between regions, and the rater is not told the score.
-function quiz(body) {
-  return locked(() => {
-    const row = findRater(body.sessionId);
-    if (row.quizScore !== "") return {};
-    const answers = body.answers || {};
-    const ids = Object.keys(PRIVATE.quizKey);
-    const detail = ids.map((id) => ({ shown: PRIVATE.quizKey[id], answer: text(answers[id], 40, "jawaban", false) || null }));
-    update(row, {
-      quizScore: detail.filter((item) => item.answer === item.shown).length,
-      quizTotal: ids.length,
-      quizAnswers: JSON.stringify(detail),
-    });
-    return {};
-  });
-}
-
-function intro(body) {
-  const row = findRater(body.sessionId);
-  const prompt = text(body.prompt, 200, "petunjuk", false);
-  if (body.method === "videocall") {
-    locked(() => update(row, { introMethod: "videocall", introPrompt: "", introUrl: "" }));
-    return {};
-  }
-  const mime = String(body.mime || "").split(";")[0];
-  const data = String(body.data || "");
-  if (!/^video\/[a-z0-9.+-]+$/i.test(mime) || !data) fail("Video belum ada. Rekam lagi.");
-  if (data.length > MAX_VIDEO_CHARS) fail("Video terlalu besar. Rekam lebih pendek.");
-  const extension = mime === "video/webm" ? "webm" : mime === "video/quicktime" ? "mov" : "mp4";
-  const blob = Utilities.newBlob(Utilities.base64Decode(data), mime, row.code + " " + row.name + "." + extension);
-  const url = introFolder().createFile(blob).getUrl();
-  locked(() => update(row, { introMethod: "video", introPrompt: prompt, introUrl: url }));
-  return {};
-}
-
-function introFolder() {
-  const store = PropertiesService.getScriptProperties();
-  const id = store.getProperty("introFolder");
-  if (id) return DriveApp.getFolderById(id);
-  const folder = DriveApp.createFolder("Survei BISINDO - video perkenalan (rahasia)");
-  store.setProperty("introFolder", folder.getId());
-  return folder;
 }
 
 function rate(body) {
@@ -287,10 +239,6 @@ function responses() {
         JSON.parse(row.profile || "{}")),
       verification: {
         review: row.review, reviewNote: row.reviewNote || null, code: row.code,
-        quizScore: row.quizScore === "" ? null : Number(row.quizScore),
-        quizTotal: row.quizTotal === "" ? null : Number(row.quizTotal),
-        quizAnswers: row.quizAnswers ? JSON.parse(row.quizAnswers) : [],
-        introMethod: row.introMethod || null, introPrompt: row.introPrompt || null, introUrl: row.introUrl || null,
         medianWatchMs: times.length ? times[Math.floor(times.length / 2)] : null,
       },
       ratedCount: own.length,

@@ -3,8 +3,7 @@
 const API = window.SURVEY_API || "";
 const PREVIEW = !API;
 const STORE = PREVIEW ? "bisindo-preview" : "bisindo-survey";
-const STEPS = 5;
-const RECORD_SECONDS = 15;
+const STEPS = 3;
 const SWIPE_DISTANCE = 90;
 const REASONS = ["Bukan isyarat kata ini", "Gerakan salah", "Bentuk tangan salah", "Gerakan terpotong", "Gambar tidak jelas", "Bukan BISINDO"];
 
@@ -13,8 +12,7 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let manifest = null;
-let quizItems = [];
-// { sessionId, sampleId, name, quizDone, introDone, ratings: {videoId: rating}, pending: [videoId] }
+// { sessionId, sampleId, name, ratings: {videoId: rating}, pending: [videoId] }
 let session = null;
 let screen = "";
 
@@ -40,7 +38,7 @@ async function previewCall(action) {
   await wait(150);
   if (action !== "start") return {};
   if (!$("name").value) return { needsProfile: true };
-  return { session: { sessionId: "preview", sampleId: manifest.sampleId, name: $("name").value, quizDone: false, introDone: false, ratings: [] } };
+  return { session: { sessionId: "preview", sampleId: manifest.sampleId, name: $("name").value, ratings: [] } };
 }
 
 function remember() {
@@ -112,13 +110,11 @@ function showSaveState(failed = false) {
 
 function show(name) {
   screen = name;
-  stopCamera();
   document.querySelectorAll("[data-screen]").forEach((node) => { node.hidden = node.dataset.screen !== name; });
   const node = document.querySelector(`[data-screen=${name}]`);
   const step = Number(node.dataset.step) || 0;
   $("main").classList.toggle("wide", name === "rate");
   $("steps").hidden = !step;
-  $("stepBack").disabled = !["code", "role", "profile"].includes(name);
   if (step) {
     $("stepTrack").replaceChildren(...Array.from({ length: STEPS }, (_, i) => {
       const bar = document.createElement("i");
@@ -158,12 +154,6 @@ async function busy(button, label, work) {
 }
 
 const play = (video) => video.play().then(() => true, () => false);
-
-function continueSession() {
-  if (!session.quizDone) startQuiz();
-  else if (!session.introDone) startIntro();
-  else startRating();
-}
 
 /* ---------- Welcome and forms ---------- */
 
@@ -229,7 +219,7 @@ function bindForms() {
         if (error instanceof Friendly) return show("code");
       }
     }
-    continueSession();
+    startRating();
   };
   $("switchButton").onclick = () => {
     if (!PREVIEW && session.pending.length && !confirm("Ada jawaban yang belum terkirim. Tetap ganti orang?")) return;
@@ -253,7 +243,7 @@ function bindForms() {
     if (!result) return;
     if (!result.session) return show("role");
     adopt(result.session);
-    continueSession();
+    startRating();
   };
   document.querySelector("[data-screen=role]").onsubmit = (event) => {
     event.preventDefault();
@@ -274,194 +264,7 @@ function bindForms() {
     const result = await busy(event.submitter, "Menyimpan…", () => call("start", data));
     if (!result) return;
     adopt(result.session);
-    continueSession();
-  };
-}
-
-/* ---------- Sign quiz ---------- */
-
-let quizAnswers = {};
-let quizIndex = 0;
-
-function startQuiz() {
-  quizAnswers = {};
-  quizIndex = 0;
-  show("quiz");
-  renderQuiz();
-}
-
-function renderQuiz() {
-  const item = quizItems[quizIndex];
-  $("quizCount").textContent = `Isyarat ${quizIndex + 1} dari ${quizItems.length}.`;
-  $("quizVideo").src = item.src;
-  play($("quizVideo"));
-  $("quizOptions").replaceChildren(...item.options.map((word) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = word;
-    button.onclick = () => answerQuiz(word);
-    return button;
-  }));
-}
-
-async function answerQuiz(word) {
-  quizAnswers[quizItems[quizIndex].id] = word;
-  if (quizIndex < quizItems.length - 1) {
-    quizIndex += 1;
-    return renderQuiz();
-  }
-  const buttons = [...$("quizOptions").children, $("quizUnknown")];
-  buttons.forEach((button) => { button.disabled = true; });
-  try {
-    await call("quiz", { sessionId: session.sessionId, answers: quizAnswers });
-    session.quizDone = true;
-    remember();
-    startIntro();
-  } catch (error) {
-    showError(`${error.message} Pilih lagi jawaban terakhir.`);
-  }
-  buttons.forEach((button) => { button.disabled = false; });
-}
-
-/* ---------- Signed introduction ----------
-   The random number shows that the video was made now, by this person. */
-
-let stream = null;
-let recorder = null;
-let introClip = null;
-let introNumber = 0;
-let recordTimer = 0;
-
-function startIntro() {
-  introNumber = 11 + Math.floor(Math.random() * 88);
-  introClip = null;
-  $("introPrompt").replaceChildren(...["Nama Anda", "Kota Anda", `Angka ${introNumber}`].map((line) => {
-    const item = document.createElement("li");
-    item.textContent = line;
-    return item;
-  }));
-  show("intro");
-  cameraState("idle");
-}
-
-function cameraState(state) {
-  $("camera").dataset.state = state;
-  $("cameraButton").textContent = { idle: "Buka kamera", live: "Mulai rekam", recording: "Selesai merekam", review: "Kirim video" }[state];
-  $("retakeButton").hidden = state !== "review";
-  $("videocallButton").hidden = state !== "idle";
-}
-
-function stopCamera() {
-  clearInterval(recordTimer);
-  if (recorder && recorder.state !== "inactive") {
-    recorder.onstop = null;
-    recorder.stop();
-  }
-  recorder = null;
-  stream?.getTracks().forEach((track) => track.stop());
-  stream = null;
-}
-
-async function openCamera() {
-  // Some in-app browsers cannot record, so the phone's own camera app is used.
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return $("introFile").click();
-  showError("");
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
-      audio: false,
-    });
-  } catch {
-    return showError("Kamera tidak bisa dibuka. Izinkan kamera di browser, atau pilih video call.");
-  }
-  if (screen !== "intro") return stopCamera();
-  const video = $("cameraVideo");
-  video.removeAttribute("src");
-  video.srcObject = stream;
-  cameraState("live");
-  play(video);
-}
-
-function record() {
-  const parts = [];
-  const type = ["video/mp4", "video/webm;codecs=vp8", "video/webm"].find((name) => MediaRecorder.isTypeSupported(name));
-  recorder = new MediaRecorder(stream, { ...(type && { mimeType: type }), videoBitsPerSecond: 900000 });
-  const mime = recorder.mimeType || type || "video/webm";
-  recorder.ondataavailable = (event) => { if (event.data.size) parts.push(event.data); };
-  recorder.onstop = () => reviewClip(new Blob(parts, { type: mime }));
-  recorder.start(500);
-  cameraState("recording");
-  const began = Date.now();
-  const tick = () => {
-    const passed = Date.now() - began;
-    $("cameraTime").textContent = `${Math.max(0, RECORD_SECONDS - Math.floor(passed / 1000))} detik`;
-    $("cameraButton").disabled = passed < 2000;
-    if (passed >= RECORD_SECONDS * 1000) finishRecording();
-  };
-  recordTimer = setInterval(tick, 250);
-  tick();
-}
-
-function finishRecording() {
-  clearInterval(recordTimer);
-  $("cameraButton").disabled = false;
-  if (recorder?.state === "recording") recorder.stop();
-}
-
-function reviewClip(blob) {
-  introClip = blob;
-  stopCamera();
-  const video = $("cameraVideo");
-  video.srcObject = null;
-  video.src = URL.createObjectURL(blob);
-  video.loop = true;
-  cameraState("review");
-  play(video);
-}
-
-const toBase64 = (blob) => new Promise((done, failed) => {
-  const reader = new FileReader();
-  reader.onload = () => done(String(reader.result).split(",").pop());
-  reader.onerror = () => failed(new Error("Video tidak bisa dibaca. Rekam ulang."));
-  reader.readAsDataURL(blob);
-});
-
-async function finishIntro(button, makeData) {
-  const result = await busy(button, "Mengirim…", async () => call("intro", { sessionId: session.sessionId, ...(await makeData()) }));
-  if (!result) return;
-  session.introDone = true;
-  remember();
-  startRating();
-}
-
-function bindIntro() {
-  $("cameraButton").onclick = () => {
-    const state = $("camera").dataset.state;
-    if (state === "idle") openCamera();
-    else if (state === "live") record();
-    else if (state === "recording") finishRecording();
-    else {
-      finishIntro($("cameraButton"), async () => ({
-        method: "video",
-        mime: introClip.type || "video/mp4",
-        prompt: `Nama, kota, angka ${introNumber}`,
-        data: await toBase64(introClip),
-      }));
-    }
-  };
-  $("retakeButton").onclick = () => {
-    introClip = null;
-    cameraState("idle");
-    openCamera();
-  };
-  $("videocallButton").onclick = () => finishIntro($("videocallButton"), async () => ({ method: "videocall" }));
-  $("introFile").onchange = () => {
-    const file = $("introFile").files[0];
-    $("introFile").value = "";
-    if (!file) return;
-    if (file.size > 25 * 1024 * 1024) return showError("Video terlalu besar. Rekam lebih pendek, atau pilih video call.");
-    showError("");
-    reviewClip(file);
+    startRating();
   };
 }
 
@@ -744,13 +547,10 @@ function bindRating() {
 async function begin() {
   $("previewNote").hidden = !PREVIEW;
   document.body.classList.toggle("has-preview", PREVIEW);
-  $("quizUnknown").onclick = () => answerQuiz("");
   bindForms();
-  bindIntro();
   bindRating();
   try {
-    const load = (file) => fetch(file, { cache: "no-cache" }).then((response) => response.json());
-    [manifest, quizItems] = await Promise.all([load("manifest.json"), load("quiz.json")]);
+    manifest = await (await fetch("manifest.json", { cache: "no-cache" })).json();
   } catch {
     $("main").textContent = "Halaman gagal dimuat. Periksa internet lalu muat ulang.";
     return;
