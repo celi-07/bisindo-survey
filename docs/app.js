@@ -408,7 +408,6 @@ function commit(verdict, reason, watchMs) {
   session.ratings[item.id] = {
     videoId: item.id,
     word: item.word,
-    file: item.file,
     verdict,
     reason,
     watchMs,

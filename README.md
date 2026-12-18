@@ -1,6 +1,6 @@
 # Survei validasi video BISINDO
 
-Situs survei untuk HP. Orang Tuli dan pakar BISINDO menonton 120 video (40 kata, 3 rekaman acak per kata) dan menilai setiap isyarat: geser kiri untuk valid, geser kanan untuk tidak valid beserta alasannya.
+Situs survei untuk HP. Orang Tuli dan pakar BISINDO menonton 240 video: 40 kata, masing-masing 3 rekaman acak dari Jason dan 3 rekaman dari Nicholas. Video dikelompokkan per kata, dan penilai tidak diberi tahu siapa yang memperagakan dan menilai setiap isyarat: geser kiri untuk valid, geser kanan untuk tidak valid beserta alasannya.
 
 - Survei: https://celi-07.github.io/bisindo-survey/
 - Halaman peneliti: https://celi-07.github.io/bisindo-survey/admin.html
@@ -35,8 +35,9 @@ Butuh Node, serta Python dengan ffmpeg atau `imageio-ffmpeg`. Folder `private/` 
 ```
 node tools/dev-server.mjs      # situs dan backend tiruan di http://127.0.0.1:8741
 node tools/test-backend.mjs    # tes backend
-python tools/build.py media    # ambil sampel (sekali saja) dan kompres video
+python tools/build.py media    # kompres video dan tulis docs/manifest.json
+python tools/build.py add NAMA FOLDER  # tambah semua rekaman satu orang (satu folder per kata)
 python tools/build.py backend  # buat private/Code-siap-tempel.gs
 ```
 
-Jangan hapus `docs/manifest.json` setelah survei dimulai, karena itu mengacak ulang daftar video.
+Daftar lengkap (siapa yang memperagakan dan file aslinya) ada di `private/sample.json`. Jangan hapus file itu setelah survei dimulai. Di hasil, setiap jawaban punya `file` seperti `Jason-Apa_043.mp4` atau `Nicholas-Apa/21.mp4`, dan `signer`.

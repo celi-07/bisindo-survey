@@ -113,12 +113,14 @@ function findRater(sessionId) {
 }
 
 // Every answer is a new row. The last row for a video is the one that counts.
+// Word, label and signer come from the current list, so older rows get today's labels.
 function ratingsBySession() {
   const result = {};
   readAll("ratings").forEach((row) => {
     const own = result[row.sessionId] = result[row.sessionId] || {};
+    const video = PRIVATE.videos[Number(row.videoId)] || [row.word, row.file, null];
     own[row.videoId] = {
-      videoId: Number(row.videoId), word: row.word, file: row.file, verdict: row.verdict,
+      videoId: Number(row.videoId), word: video[0], file: video[1], signer: video[2], verdict: row.verdict,
       reason: row.reason || null, watchMs: Number(row.watchMs) || 0, ratedAt: row.ratedAt,
     };
   });
