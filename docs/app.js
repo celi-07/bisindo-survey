@@ -507,16 +507,6 @@ function bindSwipe(node, video) {
   node.addEventListener("pointercancel", end);
 }
 
-function downloadAnswers() {
-  const { name, sampleId, ratings } = session;
-  const text = JSON.stringify({ name, sampleId, ratings: Object.values(ratings) }, null, 2);
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-  link.download = "penilaian-bisindo.json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-}
-
 function bindRating() {
   $("validButton").onclick = chooseValid;
   $("invalidButton").onclick = chooseInvalid;
@@ -531,7 +521,6 @@ function bindRating() {
     show("rate");
     openAt(0);
   };
-  $("downloadButton").onclick = downloadAnswers;
 
   $("reasonChips").append(...REASONS.map((reason) => {
     const label = document.createElement("label");
