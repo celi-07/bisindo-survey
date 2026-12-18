@@ -5,6 +5,7 @@ const PREVIEW = !API;
 const STORE = PREVIEW ? "bisindo-preview" : "bisindo-survey";
 const STEPS = 3;
 const SWIPE_DISTANCE = 90;
+const BATCH = 100; // The server takes at most 300 answers per request.
 const REASONS = ["Bukan isyarat kata ini", "Gerakan salah", "Bentuk tangan salah", "Gerakan terpotong", "Gambar tidak jelas", "Bukan BISINDO"];
 
 const $ = (id) => document.getElementById(id);
@@ -78,7 +79,7 @@ async function sync() {
   sending = true;
   showSaveState();
   const owner = session;
-  const batch = owner.pending.map((id) => owner.ratings[id]);
+  const batch = owner.pending.slice(0, BATCH).map((id) => owner.ratings[id]);
   let failed = false;
   try {
     await call("rate", { sessionId: owner.sessionId, ratings: batch });

@@ -1,6 +1,6 @@
 # Survei validasi video BISINDO
 
-Situs survei untuk HP. Orang Tuli dan pakar BISINDO menonton 240 video: 40 kata, masing-masing 3 rekaman acak dari Jason dan 3 rekaman dari Nicholas. Video dikelompokkan per kata, dan penilai tidak diberi tahu siapa yang memperagakan dan menilai setiap isyarat: geser kiri untuk valid, geser kanan untuk tidak valid beserta alasannya.
+Situs survei untuk HP. Orang Tuli dan pakar BISINDO menonton 360 video: 40 kata, masing-masing 3 rekaman acak dari Jason, 3 dari Nicholas, dan 3 dari Ayman. Video dikelompokkan per kata, dan penilai tidak diberi tahu siapa yang memperagakan dan menilai setiap isyarat: geser kiri untuk valid, geser kanan untuk tidak valid beserta alasannya.
 
 - Survei: https://celi-07.github.io/bisindo-survey/
 - Halaman peneliti: https://celi-07.github.io/bisindo-survey/admin.html
