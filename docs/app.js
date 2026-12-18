@@ -369,7 +369,11 @@ async function activate() {
   const clip = current;
   index = clip.at;
   clip.shownAt = Date.now();
-  $("counter").textContent = `Video ${index + 1} dari ${total()}`;
+  const word = document.createElement("span");
+  word.className = "counter-word";
+  word.textContent = "Video ";
+  $("counter").replaceChildren(word, `${index + 1} dari ${total()}`);
+  refreshJump();
   $("bar").style.width = `${(ratedCount() / total()) * 100}%`;
   $("previousButton").disabled = index === 0;
   $("live").textContent = `Video ${index + 1} dari ${total()}. ${manifest.items[index].word}.`;
@@ -378,6 +382,24 @@ async function activate() {
   if (next >= 0 && next !== index) upcoming = makeClip(next);
   // Data saver and low power mode block autoplay. Then the play badge shows.
   if (!(await play(clip.video)) && clip === current) clip.badge.hidden = false;
+}
+
+const VERDICT = { valid: "valid", invalid: "tidak valid" };
+
+function refreshJump() {
+  const list = $("jump");
+  if (list.options.length !== total()) {
+    list.replaceChildren(...manifest.items.map((_, at) => new Option("", at)));
+  }
+  manifest.items.forEach((item, at) => {
+    const answer = session.ratings[item.id];
+    list.options[at].text = `${at + 1}. ${item.word}: ${answer ? VERDICT[answer.verdict] : "belum dinilai"}`;
+  });
+  list.value = index;
+  // Once every video has an answer, people can stop reviewing at any point.
+  const all = ratedCount() === total();
+  $("finishButton").hidden = !all;
+  $("saveState").hidden = all;
 }
 
 async function advance() {
@@ -499,6 +521,12 @@ function bindRating() {
   $("validButton").onclick = chooseValid;
   $("invalidButton").onclick = chooseInvalid;
   $("previousButton").onclick = () => { if (ready() && index > 0) openAt(index - 1); };
+  $("jump").onchange = () => {
+    const at = Number($("jump").value);
+    if (ready() && at !== index) openAt(at);
+    else $("jump").value = index;
+  };
+  $("finishButton").onclick = () => { if (ready()) finish(); };
   $("reviewButton").onclick = () => {
     show("rate");
     openAt(0);
